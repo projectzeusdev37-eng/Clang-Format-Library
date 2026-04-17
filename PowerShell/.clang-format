@@ -1,0 +1,140 @@
+# ==============================================================================
+# PowerShell .clang-format
+# ------------------------------------------------------------------------------
+# Formatting rules derived from the PoshCode "PowerShell Practice and Style"
+# guide: https://github.com/PoshCode/PowerShellPracticeAndStyle
+#
+# NOTE: clang-format does not natively parse PowerShell. This file is intended
+# for tooling that consumes clang-format-style configuration (or as a single
+# source of truth mirrored into PSScriptAnalyzer / Invoke-Formatter settings).
+# The underlying language is set to Cpp so clang-format will still load and
+# validate the options.
+# ==============================================================================
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# --- Indentation -------------------------------------------------------------
+# Style Guide: "Use four *spaces* per indentation level." No tabs.
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+ConstructorInitializerIndentWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: true
+IndentPPDirectives: None
+NamespaceIndentation: All
+
+# --- Line Length -------------------------------------------------------------
+# Style Guide: "Limit lines to 115 characters when possible."
+ColumnLimit: 115
+PenaltyExcessCharacter: 100
+PenaltyBreakAssignment: 25
+PenaltyBreakBeforeFirstCallParameter: 19
+PenaltyBreakComment: 300
+PenaltyBreakString: 1000
+PenaltyReturnTypeOnItsOwnLine: 60
+
+# --- Brace Style -------------------------------------------------------------
+# Style Guide: "One True Brace Style" (OTBS / K&R variant):
+#   - Opening brace at the end of the line
+#   - Closing brace on its own line, aligned with the opening statement
+#   - Small scriptblocks passed as parameters may stay on a single line
+BreakBeforeBraces: Attach
+Cpp11BracedListStyle: false
+AllowShortBlocksOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortLambdasOnASingleLine: Inline
+
+# --- Blank Lines -------------------------------------------------------------
+# Style Guide:
+#   - Two blank lines around top-level function/class definitions
+#   - One blank line between method definitions inside a class
+#   - Single trailing newline at end of file, no trailing whitespace
+MaxEmptyLinesToKeep: 2
+KeepEmptyLinesAtTheStartOfBlocks: false
+SeparateDefinitionBlocks: Always
+InsertNewlineAtEOF: true
+KeepEmptyLinesAtEOF: false
+
+# --- Spacing Around Operators ------------------------------------------------
+# Style Guide: "One space around parameter names and operators, including
+# comparison, math, and assignment operators." No space around unary operators.
+SpaceBeforeAssignmentOperators: true
+SpaceAroundPointerQualifiers: Default
+SpaceBeforeRangeBasedForLoopColon: false  # PowerShell: no space around ':' in -Switch:$true
+SpaceAfterLogicalNot: false                # PowerShell: -not$x / !$x stays tight
+SpaceBeforeCaseColon: false
+
+# --- Spacing Around Parentheses / Brackets / Braces --------------------------
+# Style Guide: "Avoid spaces inside parentheses or square brackets.
+# Place a single space inside subexpressions $( ... ) and scriptblocks { ... }."
+SpaceBeforeParens: ControlStatements
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpacesInAngles: Never
+SpaceInEmptyParentheses: false
+SpaceInEmptyBlock: false
+SpacesInContainerLiterals: true   # mirrors the "space inside { ... }" rule
+SpacesInCStyleCastParentheses: false
+SpaceAfterCStyleCast: false
+SpaceBeforeCpp11BracedList: true
+SpaceBeforeSquareBrackets: false
+SpacesInConditionalStatement: false
+BitFieldColonSpacing: Both
+
+# --- Commas, Semicolons, Trailing Comments -----------------------------------
+# Style Guide: Single space after commas and semicolons. Avoid using
+# semicolons as line terminators (one statement per line).
+SpacesBeforeTrailingComments: 2
+AlignTrailingComments: true
+AlignAfterOpenBracket: Align
+AlignOperands: Align
+
+# --- Alignment ---------------------------------------------------------------
+AlignConsecutiveAssignments: None      # Style Guide does not mandate alignment
+AlignConsecutiveDeclarations: None
+AlignConsecutiveMacros: None
+AlignEscapedNewlines: Left
+AlignArrayOfStructures: None
+
+# --- Line Breaking / Wrapping ------------------------------------------------
+# Style Guide: "Prefer splatting and natural line continuation inside (), [],
+# and {} over using backticks as line-continuation characters."
+BinPackArguments: false
+BinPackParameters: false
+AllowAllArgumentsOnNextLine: true
+AllowAllParametersOfDeclarationOnNextLine: true
+BreakBeforeBinaryOperators: NonAssignment
+BreakBeforeTernaryOperators: true
+BreakConstructorInitializers: BeforeColon
+BreakInheritanceList: BeforeColon
+BreakStringLiterals: false
+ExperimentalAutoDetectBinPacking: false
+PackConstructorInitializers: NextLine
+
+# --- Comments ----------------------------------------------------------------
+# Style Guide: Use `#` single-line comments; reserve `<# ... #>` block
+# comments for comment-based help on functions and scripts.
+ReflowComments: true
+FixNamespaceComments: false
+
+# --- Includes / Using (PowerShell: `using namespace`, `Import-Module`) -------
+SortIncludes: Never
+SortUsingDeclarations: false
+IncludeBlocks: Preserve
+
+# --- Pointer / Reference (N/A for PowerShell, kept for Cpp parser) -----------
+DerivePointerAlignment: false
+PointerAlignment: Left
+ReferenceAlignment: Pointer
+
+# --- Misc --------------------------------------------------------------------
+CompactNamespaces: false
+DisableFormat: false
+Standard: Latest
+...
