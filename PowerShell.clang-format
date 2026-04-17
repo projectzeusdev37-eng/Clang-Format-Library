@@ -1,0 +1,101 @@
+# PowerShell .clang-format
+#
+# Based on the PoshCode "PowerShell Practice and Style" guide:
+#   https://github.com/PoshCode/PowerShellPracticeAndStyle
+#   Style-Guide/Code-Layout-and-Formatting.md
+#
+# Note: clang-format does not have a native PowerShell parser. This file maps
+# the PowerShell Practice and Style formatting rules onto clang-format options
+# so tools that consume .clang-format configuration (or reuse the settings in
+# editor integrations) produce output consistent with the community guide.
+---
+BasedOnStyle: LLVM
+
+# --- Indentation -------------------------------------------------------------
+# "Use four spaces per indentation level." (Capitalization, case sensitivity)
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+IndentCaseLabels: true
+IndentPPDirectives: None
+NamespaceIndentation: All
+
+# --- Line length -------------------------------------------------------------
+# "Limit lines to 115 characters when possible."
+ColumnLimit: 115
+
+# --- Braces / One True Brace Style (OTBS) ------------------------------------
+# Opening brace at the end of the line, closing brace on its own line.
+BreakBeforeBraces: Attach
+Cpp11BracedListStyle: false       # keep a space inside `{ ... }` literals
+AllowShortBlocksOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortLambdasOnASingleLine: All   # `{ $_.Length -gt 10mb }` stays on one line
+
+# --- Spacing -----------------------------------------------------------------
+# "Single space around parameter names and operators, including comparison,
+#  assignment, and math operators."
+SpaceBeforeAssignmentOperators: true
+SpaceAfterCStyleCast: false
+SpaceAfterLogicalNot: false
+SpaceBeforeRangeBasedForLoopColon: true
+SpacesBeforeTrailingComments: 1
+
+# "Avoid unnecessary whitespace inside parentheses or square brackets."
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpacesInAngles: false
+SpaceInEmptyParentheses: false
+
+# "Use a single space inside of subexpressions `$( ... )` and scriptblocks
+#  `{ ... }`."
+SpacesInContainerLiterals: true
+SpaceBeforeCpp11BracedList: true
+
+# "Use a single space after commas and semicolons."
+SpaceBeforeParens: ControlStatements
+SpaceAfterTemplateKeyword: true
+
+# --- Line breaks / wrapping --------------------------------------------------
+# "Do not use backticks for line continuation; rely on natural continuations
+#  inside parentheses, brackets, braces, or splatting."
+AlignAfterOpenBracket: Align
+AllowAllArgumentsOnNextLine: true
+AllowAllParametersOfDeclarationOnNextLine: true
+BinPackArguments: false
+BinPackParameters: false
+BreakBeforeBinaryOperators: NonAssignment
+BreakBeforeTernaryOperators: true
+AlwaysBreakBeforeMultilineStrings: false
+AlwaysBreakTemplateDeclarations: Yes
+
+# --- Alignment ---------------------------------------------------------------
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignEscapedNewlines: Left
+AlignOperands: Align
+AlignTrailingComments: true
+
+# --- Blank lines -------------------------------------------------------------
+# "Surround function and class definitions with two blank lines. Separate
+#  methods inside a class with a single blank line."
+MaxEmptyLinesToKeep: 2
+KeepEmptyLinesAtTheStartOfBlocks: false
+
+# --- End of file / whitespace hygiene ----------------------------------------
+# "Lines should not have trailing whitespace" and "End each file with a single
+#  blank line."
+InsertNewlineAtEOF: true
+DeriveLineEnding: true
+UseCRLF: false
+
+# --- Comments & misc ---------------------------------------------------------
+ReflowComments: true
+SortIncludes: Never
+SortUsingDeclarations: false
+FixNamespaceComments: false
+...
